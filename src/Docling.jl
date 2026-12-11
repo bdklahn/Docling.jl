@@ -5,7 +5,33 @@ using LazyArtifacts
 using Libdl
 
 export DoclingError, convert_bytes, convert_directory, convert_document, ensure_installed
-public version
+public version, SUPPORTED_EXTENSIONS
+
+"""
+    SUPPORTED_EXTENSIONS::Tuple{Vararg{String}}
+
+File extensions (lowercase, with leading dot) recognized by `docling-ffi`, verified by probing
+v2.100.1. Includes Office/iWork/ODF, web & markup, data/e-mail/calendar, plain text, a sample of
+source-code extensions (auto-fenced in Markdown output), and `.dclx`.
+
+`.pdf` and raster images (`.png`, `.jpg`, ...) are recognized too, but need the layout ONNX models
+(`DOCLING_LAYOUT_ONNX`) unless converting a digital PDF with `options = (text_layer_only = true,)`.
+The list is not exhaustive for source-code extensions.
+"""
+const SUPPORTED_EXTENSIONS = (
+    # Office, iWork, OpenDocument
+    ".docx", ".doc", ".xlsx", ".xls", ".pptx", ".ppt", ".odt", ".ods", ".odp",
+    ".pages", ".numbers", ".key",
+    # Web, markup, documents
+    ".html", ".htm", ".xhtml", ".xml", ".svg", ".md", ".markdown", ".txt", ".text",
+    ".adoc", ".asciidoc", ".tex", ".latex", ".rtf", ".epub", ".ipynb", ".vtt", ".dclx",
+    # Data, e-mail, calendar
+    ".csv", ".tsv", ".json", ".yaml", ".yml", ".toml", ".ini", ".eml", ".msg", ".ics",
+    # Source code (sample)
+    ".jl", ".py",
+    # PDF & images (need ONNX models, except text-layer-only PDFs)
+    ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".gif", ".bmp",
+)
 
 """
     DoclingError(message::String)

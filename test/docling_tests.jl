@@ -15,6 +15,21 @@ end
     @test Docling.version() == v"2.100.1"
 end
 
+@testitem "SUPPORTED_EXTENSIONS" begin
+    using Docling, Test
+    exts = Docling.SUPPORTED_EXTENSIONS
+    @test allunique(exts)
+    @test all(e -> startswith(e, ".") && e == lowercase(e), exts)
+    @test ".docx" in exts && ".html" in exts
+    @test !(".mbox" in exts)
+    # Every listed non-binary extension must be recognized by docling-ffi
+    for ext in (".html", ".md", ".txt", ".csv", ".json")
+        @test ext in exts
+        @test convert_document(codeunits("hello"), "x" * ext) isa String
+    end
+    @test_throws DoclingError convert_document(codeunits("x"), "x.mbox")
+end
+
 @testitem "HTML & Markdown conversions" begin
     using Docling, Test
     html = codeunits("<html><body><h1>Title</h1><p>Hello <b>world</b>.</p></body></html>")

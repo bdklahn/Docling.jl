@@ -19,8 +19,9 @@ Prebuilt `docling-ffi` artifacts are downloaded lazily on first use for:
 ```julia
 using Docling
 
-# Check the bundled docling.rs library version
-Docling.version()  # v"2.100.1"
+# Check the bundled docling.rs library version and recognized extensions
+Docling.version()               # v"2.100.1"
+Docling.SUPPORTED_EXTENSIONS    # tuple of recognized extensions (lowercase, leading dot)
 
 # Convert a file to Markdown (default)
 md = convert_document("report.docx")
