@@ -1,0 +1,29 @@
+[[docling_ffi]]
+libc = "glibc"
+arch = "x86_64"
+lazy = true
+os = "linux"
+git-tree-sha1 = "3f853b4ee2bfd5e300c699f0406320a27a3b91f4"
+
+    [[docling_ffi.download]]
+    url = "https://github.com/docling-project/docling.rs/releases/download/v2.100.1/docling-ffi-v2.100.1-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 = "11c4576fb91ccc8aaf9bd677db4fafda9ab10dd5c71ad2f5c3c090bf7062a530"
+[[docling_ffi]]
+libc = "glibc"
+arch = "aarch64"
+lazy = true
+os = "linux"
+git-tree-sha1 = "24273601f3bc23c885765f1560bf049c5667f9bb"
+
+    [[docling_ffi.download]]
+    url = "https://github.com/docling-project/docling.rs/releases/download/v2.100.1/docling-ffi-v2.100.1-aarch64-unknown-linux-gnu.tar.gz"
+    sha256 = "50d7517938d022cced09bc0d4fa219ea1df99cf2fddb4bcbde48415560166fdd"
+[[docling_ffi]]
+arch = "aarch64"
+lazy = true
+os = "macos"
+git-tree-sha1 = "58d4dd18cc009d4aa6d333816cacaf43c3484cb9"
+
+    [[docling_ffi.download]]
+    url = "https://github.com/docling-project/docling.rs/releases/download/v2.100.1/docling-ffi-v2.100.1-aarch64-apple-darwin.tar.gz"
+    sha256 = "06de37dedce6ca80d459a16eada1014a268a68b77e083bd36236a6fa826ce382"

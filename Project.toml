@@ -1,15 +1,25 @@
 name = "Docling"
 uuid = "6c0ab7c7-4bb1-4966-bd05-9245c328e324"
-authors = ["Brian D. Klahn <brian.klahn@klahnpages.net> and contributors"]
 version = "1.0.0-DEV"
+authors = ["Brian D. Klahn <brian.klahn@klahnpages.net> and contributors"]
+
+[deps]
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+LazyArtifacts = "4af54fe1-eca0-43a8-85a7-787d91b784e3"
+Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
 
 [compat]
+JSON = "1"
+LazyArtifacts = "1.11.0"
+Libdl = "1.11.0"
 julia = "1.13"
 
 [extras]
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
 JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+TestItemRunner = "f8b46487-2199-4994-9208-9a1283c18c0a"
+TestItems = "1c621080-faea-4a02-84b6-bbd5e436b8fe"
 
 [targets]
-test = ["Aqua", "JET", "Test"]
+test = ["Aqua", "JET", "Test", "TestItemRunner", "TestItems"]
